@@ -1,0 +1,40 @@
+name: ML CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m pytest -v
+
+      - name: Run ML pipeline (validate, train, quality gate)
+        run: python pipeline.py
+
+  deploy:
+    needs: test-and-validate          # runs only if every step above passed
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy (simulated)
+        run: echo "All checks passed - the new model would be deployed here"
