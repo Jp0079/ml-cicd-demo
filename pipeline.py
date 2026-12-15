@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 
 # LIVE DEMO: change MIN_F1 to 0.95, commit and push -> the pipeline goes red
-MIN_F1 = 0.55
+MIN_F1 = 0.95
 PRODUCTION_F1 = 0.50
 
 DATA_PATH = 'pima-indians-diabetes.data.csv'
